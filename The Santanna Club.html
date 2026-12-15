@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>The Santanna Club</title>
+<meta name="claude:search" content="Painel pessoal de organização chamado The Santanna Club, para uma estudante de Pedagogia em 2027. Tem cronograma de faculdade com notas, hábitos de yoga e caminhada, planejamento de compras, metas de dinheiro, diário com humor e lista de leituras. Visual clean em baunilha, preto e marrom escuro, para celular e notebook.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4EBD6;--card:#FBF6E8;--ink:#16110E;--brown:#4A3023;--line:#DCCDAE;--mute:#7A6652;--btn:#2B1B13;--btnink:#F4EBD6;--ok:#4A3023;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14100D;--card:#1E1813;--ink:#F1E6CC;--brown:#D2AE8A;--line:#352A20;--mute:#A8957B;--btn:#F1E6CC;--btnink:#14100D;--ok:#D2AE8A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14100D;--card:#1E1813;--ink:#F1E6CC;--brown:#D2AE8A;--line:#352A20;--mute:#A8957B;--btn:#F1E6CC;--btnink:#14100D;--ok:#D2AE8A;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+header{max-width:880px;margin:0 auto;padding:28px 20px 8px}
+.brand{font:600 clamp(34px,7vw,52px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0}
+.brand small{display:block;font:400 14px "DM Sans",sans-serif;color:var(--mute);margin-top:8px;letter-spacing:0}
+nav{max-width:880px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{flex:none;padding:8px 14px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+nav a[aria-current=page]{background:var(--btn);color:var(--btnink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:20px}
+h2{font:600 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+h3{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:28px 0 10px}
+p.sub{color:var(--mute);margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font:600 40px/1 "Cormorant Garamond",Georgia,serif}
+.lab{color:var(--mute);font-size:14px;margin-top:4px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px;position:relative}
+.bar i{display:block;height:100%;background:var(--brown);border-radius:9px}
+.bar b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row div{flex:1;min-width:0;overflow-wrap:anywhere}
+.row small{display:block;color:var(--mute)}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--brown);flex:none}
+.done div{text-decoration:line-through;opacity:.55}
+.x{background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer;padding:2px 8px;line-height:1}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+input[type=text],input[type=number],input[type=date],select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0;flex:1 1 140px}
+textarea{width:100%;min-height:110px;resize:vertical;flex:none}
+button.b{font:600 15px "DM Sans",sans-serif;background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:10px 18px;cursor:pointer}
+.dots{display:flex;gap:4px;margin-top:4px}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots span.on{background:var(--brown)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw label{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--mute)}
+.sw input{width:64px;height:64px;border:1px solid var(--line);border-radius:50%;padding:0;background:none;cursor:pointer}
+.mood{display:flex;gap:6px}
+.mood button{font-size:24px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 10px;cursor:pointer}
+.mood button.on{border-color:var(--brown);background:var(--line)}
+.empty{color:var(--mute);padding:10px 0}
+.quote{font:italic 500 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--brown);margin:0 0 18px}
+h3{display:flex;align-items:center;gap:14px}h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.rate{display:flex;gap:4px}.rate button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--mute);cursor:pointer;font:500 14px "DM Sans",sans-serif}.rate button.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+@media (prefers-reduced-motion:no-preference){main{animation:in .4s ease}@keyframes in{from{opacity:0}to{opacity:1}}}
+</style>
+</head>
+<body>
+<header><h1 class="brand">The Santanna Club<small>Seu ano de 2027, organizado.</small></h1></header>
+<nav id="nav" aria-label="Seções"></nav>
+<main id="app"></main>
+<script>
+const T=[['home','Início'],['glow','Glow up'],['fac','Faculdade'],['body','Corpo'],['look','Visual'],['money','Finanças'],['mind','Mente'],['fun','Lazer'],['books','Leituras']];
+const H=[['yoga','Yoga'],['walk','Caminhada'],['train','Treino'],['mind','Mindfulness'],['phone','Redes sociais dentro do limite'],['water','Água o dia todo'],['read','Leitura de 15 minutos']];
+const MOODS=['😞','😕','😐','🙂','😄'];
+let S=null;
+try{S=JSON.parse(localStorage.getItem('tsc')||'null')}catch(e){}
+S=Object.assign({habits:{},grades:[],tasks:[],shop:[],money:[],diary:[],outings:[],hobbies:[],books:[],ig:{},glow:{palavra:'',mantra:'',areas:{},ch:{}},igLimit:60,mood:3,notes:'',pal:['#F4EBD6','#16110E','#4A3023','#B89B72','#E8DCC0']},S||{});
+const save=()=>{try{localStorage.setItem('tsc',JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const key=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=k=>k?k.split('-').reverse().join('/'):'';
+let tab='home';
+function route(){const t=(location.hash||'#home').slice(1);tab=T.some(x=>x[0]===t)?t:'home';render()}
+addEventListener('hashchange',route);
+
+function bar(p,mark){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i>'+(mark?'<b style="left:'+mark+'%"></b>':'')+'</div>'}
+function form(k,f,btn){return '<div class="add">'+f.map(x=>x[2]==='select'?'<select id="'+k+'_'+x[0]+'" aria-label="'+x[1]+'">'+x[3].map(o=>'<option>'+o+'</option>').join('')+'</select>':'<input id="'+k+'_'+x[0]+'" type="'+(x[2]||'text')+'" placeholder="'+x[1]+'" aria-label="'+x[1]+'"'+(x[2]==='number'?' step="any"':'')+'>').join('')+'<button class="b" onclick="ad(\''+k+'\','+JSON.stringify(f.map(x=>x[0])).replace(/"/g,'&quot;')+')">'+(btn||'Adicionar')+'</button></div>'}
+function li(k,it,main,sub,check){return '<li class="row'+(it.done?' done':'')+'">'+(check?'<input type="checkbox" '+(it.done?'checked':'')+' onchange="tg(\''+k+'\','+it.id+')" aria-label="Concluir">':'')+'<div>'+main+(sub?'<small>'+sub+'</small>':'')+'</div><button class="x" onclick="dl(\''+k+'\','+it.id+')" aria-label="Remover">×</button></li>'}
+function ad(k,ids){const o={};for(const i of ids){const e=$('#'+k+'_'+i);o[i]=e.value.trim()}if(!o[ids[0]])return;if(k==='money'||k==='grades'){o[ids[1]]=parseFloat(String(o[ids[1]]).replace(',','.'));if(isNaN(o[ids[1]]))return}o.id=Date.now();o.done=false;S[k].unshift(o);save();render()}
+function tg(k,id){const it=S[k].find(x=>x.id===id);if(it)it.done=!it.done;save();render()}
+function dl(k,id){S[k]=S[k].filter(x=>x.id!==id);save();render()}
+function hb(id){const k=key(),a=S.habits[k]||[];S.habits[k]=a.includes(id)?a.filter(x=>x!==id):a.concat(id);save();render()}
+
+function week(id){const r=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);r.push((S.habits[key(d)]||[]).includes(id))}return r}
+function monthsLeft(){const n=new Date();return n.getFullYear()>=2027?Math.max(1,12-n.getMonth()):12}
+const saved=()=>S.money.reduce((a,m)=>a+m.valor,0);
+const avg=()=>{const g=S.grades;return g.length?g.reduce((a,x)=>a+x.nota,0)/g.length:null};
+
+const V={
+home(){
+ const k=key(),n=(S.habits[k]||[]).length,sv=saved(),bk=S.books.filter(b=>b.done).length;
+ const nx=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.data||'9').localeCompare(b.data||'9')).slice(0,4);
+ const d=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ return '<h2>Olá, caloura.</h2><p class="sub">'+esc(d)+'</p>'+(S.glow.mantra?'<p class="quote">'+esc(S.glow.mantra)+'</p>':'<p class="sub"><a href="#glow" style="color:var(--brown)">Defina seu mantra de 2027 na aba Glow up.</a></p>')+'<div class="grid">'+
+ '<div class="card"><div class="big">'+n+'/'+H.length+'</div><div class="lab">hábitos de hoje</div>'+bar(n/H.length*100)+'</div>'+
+ '<div class="card"><div class="big">'+brl(sv)+'</div><div class="lab">guardados, meta de R$ 3.000</div>'+bar(sv/30)+'</div>'+
+ '<div class="card"><div class="big">'+bk+'/24</div><div class="lab">livros lidos, mínimo de 12</div>'+bar(bk/24*100,50)+'</div>'+
+ '<div class="card"><div class="big">'+(avg()==null?'–':avg().toFixed(1).replace('.',','))+'</div><div class="lab">média das notas</div></div></div>'+
+ '<h3>Próximos da faculdade</h3><div class="card"><ul>'+(nx.length?nx.map(t=>li('tasks',t,esc(t.titulo),esc(t.tipo)+(t.data?' · '+fmt(t.data):''),true)).join(''):'<li class="empty">Nada pendente. Adicione provas e trabalhos na aba Faculdade.</li>')+'</ul></div>'},
+glow(){
+ const m=key().slice(0,7),mn=new Date().toLocaleDateString('pt-BR',{month:'long'}),A=['Estudos','Corpo','Visual','Mente','Dinheiro','Vida social'],r=S.glow.areas[m]||{},ok=S.glow.ch[m];
+ const CH=['Montar a rotina da faculdade e arrumar seu espaço de estudo','10 minutos de yoga por dia','Caminhar 20 minutos, 4 vezes por semana','Uma semana sem redes sociais depois das 21h','Revisar o guarda-roupa e montar 5 looks base','Guardar o valor combinado sem falhar nenhum mês','Terminar um livro de que você gosta e escrever 3 linhas sobre ele','Definir sua identidade visual: paleta, 3 peças-assinatura e referências','Um passeio novo por semana','Escrever no diário todos os dias','Revisar suas metas e ajustar o que não faz mais sentido','Escrever uma carta para você em 2028'];
+ const vals=A.map(a=>r[a]||0).filter(Boolean);
+ return '<h2>Glow up 2027</h2><p class="sub">Não é virar outra pessoa. É cuidar de você com constância.</p>'+
+ '<div class="grid"><div class="card"><div class="lab" style="margin:0 0 8px">Palavra do ano</div><input type="text" style="width:100%" value="'+esc(S.glow.palavra)+'" oninput="gl(\'palavra\',this.value)" placeholder="Ex.: constância" aria-label="Palavra do ano"></div><div class="card"><div class="lab" style="margin:0 0 8px">Mantra</div><input type="text" style="width:100%" value="'+esc(S.glow.mantra)+'" oninput="gl(\'mantra\',this.value)" placeholder="Ex.: um dia de cada vez" aria-label="Mantra"></div></div>'+
+ '<h3>Como estou em '+mn+'</h3><div class="card"><p class="lab" style="margin-top:0">Dê uma nota de 1 a 5 para cada área.</p><ul>'+A.map(a=>'<li class="row"><div>'+a+'</div><span class="rate" role="group" aria-label="'+a+'">'+[1,2,3,4,5].map(n=>'<button class="'+(r[a]>=n?'on':'')+'" onclick="rt(\''+a+'\','+n+')" aria-label="Nota '+n+'">'+n+'</button>').join('')+'</span></li>').join('')+'</ul>'+(vals.length?'<p class="lab" style="margin:10px 0 0">Média do mês: <strong>'+(vals.reduce((x,y)=>x+y,0)/vals.length).toFixed(1).replace('.',',')+'</strong></p>':'')+'</div>'+
+ '<h3>Desafio de '+mn+'</h3><div class="card"><ul><li class="row'+(ok?' done':'')+'"><input type="checkbox" '+(ok?'checked':'')+' onchange="gc()" aria-label="Concluir desafio"><div>'+CH[new Date().getMonth()]+'</div></li></ul></div>'+
+ '<h3>Ideias para a rotina</h3><div class="grid">'+[['Domingo de planejamento','30 minutos para olhar a semana, as provas e a lista de compras.'],['Check-in mensal','No último dia do mês, atualize as notas desta aba e ajuste uma meta.'],['Noite sem tela','Uma noite por semana sem redes sociais, com livro, yoga ou diário.']].map(x=>'<div class="card"><strong>'+x[0]+'</strong><p class="lab" style="margin:6px 0 0">'+x[1]+'</p></div>').join('')+'</div>'},
+fac(){
+ const a=avg(),tk=S.tasks.slice().sort((x,y)=>(x.data||'9').localeCompare(y.data||'9'));
+ return '<h2>Faculdade</h2><p class="sub">Pedagogia integral, Universidade SESI.</p>'+
+ '<h3>Cronograma</h3><div class="card">'+form('tasks',[['titulo','Prova, trabalho ou leitura'],['data','Data','date'],['tipo','Tipo','select',['Prova','Trabalho','Leitura','Estágio','Outro']]])+'<ul>'+(tk.length?tk.map(t=>li('tasks',t,esc(t.titulo),esc(t.tipo)+(t.data?' · '+fmt(t.data):''),true)).join(''):'<li class="empty">Nenhum item ainda.</li>')+'</ul></div>'+
+ '<h3>Notas</h3><div class="card"><p class="lab" style="margin:0 0 10px">Média atual: <strong>'+(a==null?'sem notas':a.toFixed(1).replace('.',','))+'</strong></p>'+form('grades',[['disc','Disciplina'],['nota','Nota','number']])+'<ul>'+S.grades.map(g=>li('grades',g,esc(g.disc),'Nota '+String(g.nota).replace('.',','))).join('')+'</ul></div>'},
+body(){
+ const k=key();
+ return '<h2>Corpo e hábitos</h2><p class="sub">Marque o que você fez hoje. Os pontos mostram os últimos 7 dias.</p><div class="card"><ul>'+H.map(h=>{const on=(S.habits[k]||[]).includes(h[0]);return '<li class="row'+(on?' done':'')+'"><input type="checkbox" '+(on?'checked':'')+' onchange="hb(\''+h[0]+'\')" aria-label="'+h[1]+'"><div>'+h[1]+'<span class="dots" aria-hidden="true">'+week(h[0]).map(x=>'<span class="'+(x?'on':'')+'"></span>').join('')+'</span></div></li>'}).join('')+'</ul></div>'},
+look(){
+ const tot=S.shop.filter(x=>!x.done).reduce((a,x)=>a+(parseFloat(String(x.preco).replace(',','.'))||0),0);
+ return '<h2>Visual e identidade</h2><p class="sub">Estilo de roupa, cores e compras planejadas.</p>'+
+ '<h3>Minha paleta</h3><div class="card"><div class="sw">'+S.pal.map((c,i)=>'<label>'+'<input type="color" value="'+c+'" onchange="pal('+i+',this.value)" aria-label="Cor '+(i+1)+'">'+c.toUpperCase()+'</label>').join('')+'</div><p class="lab">Meu estilo em poucas palavras</p><textarea id="notes" oninput="S.notes=this.value;save()" placeholder="Ex.: peças neutras, alfaiataria, tons de marrom, acessórios dourados...">'+esc(S.notes)+'</textarea></div>'+
+ '<h3>Lista de compras</h3><div class="card">'+form('shop',[['item','Peça ou produto'],['preco','Preço (R$)','number']])+'<p class="lab" style="margin:0">Falta comprar: <strong>'+brl(tot)+'</strong></p><ul>'+S.shop.map(x=>li('shop',x,esc(x.item),x.preco?brl(parseFloat(String(x.preco).replace(',','.'))||0):'',true)).join('')+'</ul></div>'},
+money(){
+ const sv=saved(),ml=monthsLeft(),need=Math.max(0,3000-sv)/ml;
+ return '<h2>Finanças</h2><p class="sub">Meta: R$ 3.000 guardados até o fim do ano.</p><div class="grid"><div class="card"><div class="big">'+brl(sv)+'</div><div class="lab">guardado até agora</div>'+bar(sv/30)+'</div><div class="card"><div class="big">'+brl(need)+'</div><div class="lab">por mês, nos '+ml+' meses restantes</div><p class="lab">Com a mesada de R$ 500 isso é '+Math.round(need/5)+'% dela. Com R$ 800 da iniciação científica, '+Math.round(need/8)+'%.</p></div></div>'+
+ '<h3>Movimentações</h3><div class="card">'+form('money',[['desc','Descrição'],['valor','Valor (negativo para gasto)','number']])+'<ul>'+(S.money.length?S.money.map(m=>li('money',m,esc(m.desc),(m.valor<0?'Saída ':'Guardado ')+brl(Math.abs(m.valor)))).join(''):'<li class="empty">Registre cada valor que você guardar.</li>')+'</ul></div>'},
+mind(){
+ const k=key(),ig=S.ig[k]||0,md='# Diário\n\n'+S.diary.map(e=>'## '+fmt(e.date)+' '+e.mood+'\n'+e.text).join('\n\n');
+ return '<h2>Mente</h2><p class="sub">Diário, humor e tempo de tela.</p>'+
+ '<h3>Redes sociais hoje</h3><div class="card"><div class="add"><input id="ig" type="number" min="0" value="'+ig+'" aria-label="Minutos hoje"><button class="b" onclick="S.ig[key()]=+$(\'#ig\').value||0;save();render()">Salvar minutos</button></div><p class="lab" style="margin:0">Limite diário: <input id="igl" type="number" min="0" value="'+S.igLimit+'" style="width:84px;flex:none" onchange="S.igLimit=+this.value||0;save();render()" aria-label="Limite em minutos"> min. '+(ig>S.igLimit?'Passou do limite hoje.':'Dentro do limite.')+'</p>'+bar(S.igLimit?ig/S.igLimit*100:0)+'</div>'+
+ '<h3>Diário</h3><div class="card"><div class="mood" role="group" aria-label="Humor">'+MOODS.map((m,i)=>'<button class="'+(S.mood===i?'on':'')+'" onclick="S.mood='+i+';render()" aria-label="Humor '+(i+1)+'">'+m+'</button>').join('')+'</div><textarea id="dt" placeholder="Como foi o dia? Pelo que você é grata?" style="margin-top:12px"></textarea><button class="b" onclick="di()">Salvar entrada</button><ul style="margin-top:12px">'+S.diary.map(e=>li('diary',e,esc(e.text),fmt(e.date)+' · '+e.mood)).join('')+'</ul></div>'+
+ '<h3>Levar para o Notion</h3><div class="card"><p class="lab" style="margin-top:0">Copie o diário e cole em uma página do Notion. Ele vira títulos e texto na hora.</p><textarea id="exp" readonly>'+esc(md)+'</textarea><button class="b" style="margin-top:10px" onclick="cp()">Copiar diário</button></div>'},
+fun(){
+ const m=new Date().toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+ return '<h2>Lazer</h2><p class="sub">Hobbies e passeios de '+esc(m)+'.</p><h3>Passeios do mês</h3><div class="card">'+form('outings',[['lugar','Aonde ir'],['data','Data','date']])+'<ul>'+(S.outings.length?S.outings.map(o=>li('outings',o,esc(o.lugar),o.data?fmt(o.data):'',true)).join(''):'<li class="empty">Escolha um passeio para este mês.</li>')+'</ul></div><h3>Hobbies</h3><div class="card">'+form('hobbies',[['nome','Hobby'],['obs','Quando ou onde pratica']])+'<ul>'+S.hobbies.map(o=>li('hobbies',o,esc(o.nome),esc(o.obs))).join('')+'</ul></div>'},
+books(){
+ const bk=S.books.filter(b=>b.done).length;
+ return '<h2>Leituras</h2><p class="sub">Meta de 12 a 24 livros em 2027.</p><div class="card"><div class="big">'+bk+' de 24</div><div class="lab">'+(bk>=12?'Meta mínima batida.':'Faltam '+(12-bk)+' para a meta mínima.')+'</div>'+bar(bk/24*100,50)+'</div><h3>Estante</h3><div class="card">'+form('books',[['titulo','Título'],['autor','Autora ou autor']])+'<ul>'+(S.books.length?S.books.map(b=>li('books',b,esc(b.titulo),esc(b.autor),true)).join(''):'<li class="empty">Adicione os livros que quer ler.</li>')+'</ul></div>'}
+};
+function gl(f,v){S.glow[f]=v;save()}
+function rt(a,n){const m=key().slice(0,7);S.glow.areas[m]=S.glow.areas[m]||{};S.glow.areas[m][a]=n;save();render()}
+function gc(){const m=key().slice(0,7);S.glow.ch[m]=!S.glow.ch[m];save();render()}
+function pal(i,v){S.pal[i]=v;save();render()}
+function di(){const t=$('#dt').value.trim();if(!t)return;S.diary.unshift({id:Date.now(),date:key(),mood:MOODS[S.mood],text:t});save();render()}
+function cp(){const e=$('#exp');e.select();try{navigator.clipboard.writeText(e.value)}catch(x){}}
+function render(){
+ $('#nav').innerHTML=T.map(t=>'<a href="#'+t[0]+'"'+(t[0]===tab?' aria-current="page"':'')+'>'+t[1]+'</a>').join('');
+ $('#app').innerHTML=V[tab]();
+}
+route();
+</script>
+</body>
+</html>
